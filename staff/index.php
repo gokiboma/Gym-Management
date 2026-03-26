@@ -128,7 +128,8 @@ include('dbcon.php'); ?>
             $num_row  = mysqli_num_rows($query);
             if ($num_row > 0) {
               $_SESSION['user_id'] = $row['user_id'];
-              header('location:staff-pages/index.php');
+              echo "<script>window.location.href='staff-pages/index.php';</script>";
+              exit;
             } else {
               echo "<div class='alert-modern danger'><i class='fas fa-exclamation-circle'></i>Invalid username or password.<button class='alert-close' onclick='this.parentElement.remove()'>&times;</button></div>";
             }

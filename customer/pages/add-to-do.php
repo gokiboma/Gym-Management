@@ -1,5 +1,5 @@
 <?php
-session_start();
+if (session_status() === PHP_SESSION_NONE) { session_start(); }
 //the isset function to check username is already loged in and stored on the session
 if(!isset($_SESSION['user_id'])){
 header('location:../index.php');	
@@ -57,10 +57,10 @@ header('location:../index.php');
         include 'session.php';
 
         if(isset($_POST['task_desc'])){   
-        $task_status = $_POST["task_status"];
-        $task_desc = $_POST["task_desc"];
-        $user_id = $session_id;
         include 'dbcon.php';
+        $task_status = mysqli_real_escape_string($con, $_POST["task_status"]);
+        $task_desc = mysqli_real_escape_string($con, $_POST["task_desc"]);
+        $user_id = mysqli_real_escape_string($con, $session_id);
         
         //code after connection is successfull
         $qry = "insert into todo(task_status,task_desc,user_id) values ('$task_status','$task_desc','$user_id')";
@@ -127,7 +127,7 @@ header('location:../index.php');
 <!--Footer-part-->
 
 <div class="row-fluid">
-  <div id="footer" class="span12"> <?php echo date("Y");?> &copy; Developed By Naseeb Bajracharya</a> </div>
+  <div id="footer" class="span12"> <?php echo date("Y");?> &copy; Developed By Perfect Gym</a> </div>
 </div>
 
 <style>

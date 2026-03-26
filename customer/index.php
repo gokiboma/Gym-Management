@@ -165,7 +165,7 @@ include('dbcon.php'); ?>
             $num_row  = mysqli_num_rows($query);
             if ($num_row > 0) {
               $_SESSION['user_id'] = $row['user_id'];
-              header('location:pages/index.php');
+              echo "<script>window.location.href='pages/index.php';</script>";
             } else {
               echo "<div class='alert-modern danger'><i class='fas fa-exclamation-circle'></i>Invalid credentials or account not active.<button class='alert-close' onclick='this.parentElement.remove()'>&times;</button></div>";
             }

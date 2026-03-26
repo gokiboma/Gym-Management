@@ -92,14 +92,14 @@ header('location:../index.php');
                 <td><div class='text-center'><?php echo $row['services']; ?></div></td>
 
                 <!-- <span>count</span><br>CHECK IN</td> -->
-                <input type="hidden" name="user_id" value="<?php echo $row['id'];?>">
+                <input type="hidden" name="user_id" value="<?php echo $row['user_id'];?>">
 
             <?php
                 $qry = "SELECT * FROM attendance WHERE curr_date = '$todays_date' AND user_id = '".$row['user_id']."'";
                 $res = $conn->query($qry);
                 $num_count  = mysqli_num_rows($res);
                 $row_exist = mysqli_fetch_array($res);
-                $curr_date = $row_exist['curr_date'];
+                $curr_date = $row_exist ? $row_exist['curr_date'] : null;
                 if($curr_date == $todays_date){
   
               ?>
@@ -136,7 +136,7 @@ header('location:../index.php');
 <!--Footer-part-->
 
 <div class="row-fluid">
-  <div id="footer" class="span12"> <?php echo date("Y");?> &copy; Developed By Naseeb Bajracharya</a> </div>
+  <div id="footer" class="span12"> <?php echo date("Y");?> &copy; Developed By Perfect Gym</a> </div>
 </div>
 
 <style>
